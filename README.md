@@ -1,6 +1,6 @@
 # PayRevive
 
-AI-powered payment failure recovery platform built as a modular monorepo.
+**AI-Powered Payment Recovery & Revenue Optimization System** built as a modular monorepo.
 
 > **Status:** Step 1 — Project Foundation (`FastAPI` backend with `GET /health` and `Next.js` + `TypeScript` landing page). Database, ML models, decision engine, and Razorpay integration are planned for later steps.
 
