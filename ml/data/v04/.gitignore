@@ -1,0 +1,4 @@
+# Ignore generated v0.4 datasets
+*.parquet
+*.csv
+!sample_*.csv

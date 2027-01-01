@@ -1,0 +1,249 @@
+{
+  "model_name": "xgboost",
+  "model_version": "diag-xgb-v0.4",
+  "dataset_version": "v0.4",
+  "target": "failure_category",
+  "class_names": [
+    "insufficient_funds",
+    "issuer_downtime",
+    "network_timeout",
+    "authentication_failed",
+    "risk_or_fraud_block",
+    "invalid_instrument",
+    "limit_exceeded",
+    "other_unknown"
+  ],
+  "feature_count": 26,
+  "dropped_duplicate_field": "error_description (exact 1-to-1 cardinality with error_reason in v0.4)",
+  "best_params": {
+    "n_estimators": 250,
+    "max_depth": 4,
+    "learning_rate": 0.05,
+    "balanced_weights": false
+  },
+  "validation_majority_baseline": {
+    "macro_f1": 0.051418439716312055,
+    "weighted_f1": 0.1065096251266464,
+    "balanced_accuracy": 0.125,
+    "macro_roc_auc_ovr": 0.5
+  },
+  "validation_comparison": {
+    "logistic_regression": {
+      "params": {
+        "alpha": 10.0,
+        "class_weight": "balanced"
+      },
+      "metrics": {
+        "macro_f1": 0.817870576721559,
+        "weighted_f1": 0.8311540217786194,
+        "balanced_accuracy": 0.8400761144074491,
+        "macro_roc_auc_ovr": 0.9880842651921622
+      }
+    },
+    "random_forest": {
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 16,
+        "min_samples_leaf": 3
+      },
+      "metrics": {
+        "macro_f1": 0.8575147938432409,
+        "weighted_f1": 0.8571685935498318,
+        "balanced_accuracy": 0.8486505099473058,
+        "macro_roc_auc_ovr": 0.9901034791373542
+      }
+    },
+    "hist_gradient_boosting": {
+      "params": {
+        "max_iter": 250,
+        "max_depth": 5,
+        "learning_rate": 0.05
+      },
+      "metrics": {
+        "macro_f1": 0.8552342595058342,
+        "weighted_f1": 0.8548765774304123,
+        "balanced_accuracy": 0.8444473142774291,
+        "macro_roc_auc_ovr": 0.9892180809824387
+      }
+    },
+    "xgboost": {
+      "params": {
+        "n_estimators": 250,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "balanced_weights": false
+      },
+      "metrics": {
+        "macro_f1": 0.8689798236577813,
+        "weighted_f1": 0.8686049772413771,
+        "balanced_accuracy": 0.8431151126074101,
+        "macro_roc_auc_ovr": 0.9897644991262562
+      }
+    }
+  },
+  "test_majority_baseline": {
+    "macro_f1": 0.04896777442094662,
+    "weighted_f1": 0.09542123606636561,
+    "balanced_accuracy": 0.125,
+    "macro_roc_auc_ovr": 0.5
+  },
+  "test_metrics": {
+    "macro_f1": 0.8695188524300621,
+    "weighted_f1": 0.8726844341691286,
+    "balanced_accuracy": 0.8436088101886758,
+    "macro_roc_auc_ovr": 0.9906556097366975
+  },
+  "test_ambiguous_subset": {
+    "count": 722,
+    "pct_of_test_failures": 45.21,
+    "macro_f1": 0.48589875557075335,
+    "weighted_f1": 0.6801068832164144,
+    "balanced_accuracy": 0.47395958200911764
+  },
+  "test_confusion_matrix": [
+    [
+      365,
+      0,
+      0,
+      3,
+      1,
+      12,
+      8,
+      0
+    ],
+    [
+      0,
+      160,
+      60,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      9,
+      263,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      9,
+      0,
+      0,
+      238,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      17,
+      0,
+      0,
+      0,
+      62,
+      2,
+      3,
+      0
+    ],
+    [
+      31,
+      0,
+      0,
+      1,
+      0,
+      124,
+      2,
+      0
+    ],
+    [
+      30,
+      0,
+      0,
+      0,
+      2,
+      3,
+      147,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      8,
+      0,
+      0,
+      0,
+      37
+    ]
+  ],
+  "test_classification_report": "                       precision    recall  f1-score   support\n\n   insufficient_funds     0.8075    0.9383    0.8680       389\n      issuer_downtime     0.9467    0.7273    0.8226       220\n      network_timeout     0.8142    0.9669    0.8840       272\nauthentication_failed     0.9520    0.9636    0.9577       247\n  risk_or_fraud_block     0.9538    0.7381    0.8322        84\n   invalid_instrument     0.8794    0.7848    0.8294       158\n       limit_exceeded     0.9187    0.8077    0.8596       182\n        other_unknown     1.0000    0.8222    0.9024        45\n\n             accuracy                         0.8741      1597\n            macro avg     0.9091    0.8436    0.8695      1597\n         weighted avg     0.8831    0.8741    0.8727      1597\n",
+  "top_features": [
+    {
+      "feature": "error_code_GATEWAY_ERROR",
+      "importance": 0.137018
+    },
+    {
+      "feature": "error_reason_insufficient_funds",
+      "importance": 0.113172
+    },
+    {
+      "feature": "error_step_payment_authentication",
+      "importance": 0.074028
+    },
+    {
+      "feature": "error_reason_unmapped_gateway_error",
+      "importance": 0.050801
+    },
+    {
+      "feature": "error_reason_daily_limit_exceeded",
+      "importance": 0.046505
+    },
+    {
+      "feature": "error_source_bank",
+      "importance": 0.037753
+    },
+    {
+      "feature": "error_reason_per_txn_limit_exceeded",
+      "importance": 0.037297
+    },
+    {
+      "feature": "error_reason_invalid_vpa",
+      "importance": 0.034705
+    },
+    {
+      "feature": "error_source_internal",
+      "importance": 0.033834
+    },
+    {
+      "feature": "error_code_BAD_REQUEST_ERROR",
+      "importance": 0.030384
+    },
+    {
+      "feature": "error_source_business",
+      "importance": 0.030211
+    },
+    {
+      "feature": "error_reason_risk_check_failed",
+      "importance": 0.029806
+    },
+    {
+      "feature": "error_step_payment_capture",
+      "importance": 0.026059
+    },
+    {
+      "feature": "error_reason_instrument_inactive",
+      "importance": 0.025294
+    },
+    {
+      "feature": "error_reason_bank_declined",
+      "importance": 0.022316
+    }
+  ],
+  "data_note": "Trained and evaluated on synthetic v0.4 failed payments only."
+}

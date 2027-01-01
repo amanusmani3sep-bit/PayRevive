@@ -1,0 +1,106 @@
+{
+  "policy_version": "ts-beta-v0.4.0",
+  "dataset_version": "v0.4",
+  "train_failed_rows": 5204,
+  "test_failed_rows": 1597,
+  "evaluation_type": "Observational matched-action offline replay (NO fabricated outcomes)",
+  "thompson_sampling": {
+    "matched_n": 421,
+    "recovery_rate": 0.3967,
+    "recovered_revenue_inr": 543563.77,
+    "action_cost_inr": 182.15,
+    "net_reward_inr": 543381.62,
+    "avg_net_reward_per_case_inr": 1290.69
+  },
+  "rule_baseline": {
+    "matched_n": 411,
+    "recovery_rate": 0.4209,
+    "recovered_revenue_inr": 564976.3,
+    "action_cost_inr": 188.1,
+    "net_reward_inr": 564788.2,
+    "avg_net_reward_per_case_inr": 1374.18
+  },
+  "random_eligible_baseline": {
+    "matched_n": 394,
+    "recovery_rate": 0.3629,
+    "recovered_revenue_inr": 445478.48,
+    "action_cost_inr": 211.05,
+    "net_reward_inr": 445267.43,
+    "avg_net_reward_per_case_inr": 1130.12
+  },
+  "observed_all_logged": {
+    "matched_n": 1597,
+    "recovery_rate": 0.3262,
+    "recovered_revenue_inr": 1690502.54,
+    "action_cost_inr": 902.65,
+    "net_reward_inr": 1689599.89,
+    "avg_net_reward_per_case_inr": 1057.98
+  },
+  "strategy_distribution": {
+    "suggest_alternate_method": 410,
+    "delayed_retry_24h": 395,
+    "delayed_retry_30m": 242,
+    "immediate_retry": 180,
+    "payment_link_whatsapp": 179,
+    "email_reminder_link": 107,
+    "no_action_manual_review": 84
+  },
+  "category_breakdown": {
+    "insufficient_funds": {
+      "observed_n": 389,
+      "observed_recovery_rate": 0.2725,
+      "ts_matched_n": 82,
+      "ts_matched_recovery_rate": 0.439,
+      "ts_matched_avg_net_inr": 1395.2
+    },
+    "issuer_downtime": {
+      "observed_n": 220,
+      "observed_recovery_rate": 0.4182,
+      "ts_matched_n": 44,
+      "ts_matched_recovery_rate": 0.5455,
+      "ts_matched_avg_net_inr": 761.87
+    },
+    "network_timeout": {
+      "observed_n": 272,
+      "observed_recovery_rate": 0.4007,
+      "ts_matched_n": 59,
+      "ts_matched_recovery_rate": 0.678,
+      "ts_matched_avg_net_inr": 2442.75
+    },
+    "authentication_failed": {
+      "observed_n": 247,
+      "observed_recovery_rate": 0.3036,
+      "ts_matched_n": 48,
+      "ts_matched_recovery_rate": 0.3333,
+      "ts_matched_avg_net_inr": 1066.93
+    },
+    "risk_or_fraud_block": {
+      "observed_n": 84,
+      "observed_recovery_rate": 0.0,
+      "ts_matched_n": 84,
+      "ts_matched_recovery_rate": 0.0,
+      "ts_matched_avg_net_inr": 0.0
+    },
+    "invalid_instrument": {
+      "observed_n": 158,
+      "observed_recovery_rate": 0.5,
+      "ts_matched_n": 64,
+      "ts_matched_recovery_rate": 0.5156,
+      "ts_matched_avg_net_inr": 1728.78
+    },
+    "limit_exceeded": {
+      "observed_n": 182,
+      "observed_recovery_rate": 0.2967,
+      "ts_matched_n": 34,
+      "ts_matched_recovery_rate": 0.5294,
+      "ts_matched_avg_net_inr": 2631.73
+    },
+    "other_unknown": {
+      "observed_n": 45,
+      "observed_recovery_rate": 0.1333,
+      "ts_matched_n": 6,
+      "ts_matched_recovery_rate": 0.0,
+      "ts_matched_avg_net_inr": -0.38
+    }
+  }
+}

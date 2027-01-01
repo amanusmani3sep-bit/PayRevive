@@ -1,0 +1,4 @@
+# Ignore generated datasets (keep directory tracked)
+*.parquet
+*.csv
+!sample_*.csv

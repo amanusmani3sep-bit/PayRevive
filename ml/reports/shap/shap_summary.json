@@ -1,0 +1,324 @@
+{
+  "model_version": "xgb-v0.4.0",
+  "target_class": "payment_failed = 1 (log-odds margin)",
+  "transformed_feature_count": 64,
+  "sample_size": 2000,
+  "base_value_log_odds": -2.077954,
+  "max_additivity_error": 4.240282578393817e-06,
+  "max_prob_reconstruction_error": 3.762190834977197e-07,
+  "top_10_features": [
+    {
+      "rank": 1,
+      "feature": "customer_past_fail_rate_30d",
+      "mean_abs_shap": 0.228787
+    },
+    {
+      "rank": 2,
+      "feature": "issuer_fail_rate_1h",
+      "mean_abs_shap": 0.212629
+    },
+    {
+      "rank": 3,
+      "feature": "issuer_bank_SBI",
+      "mean_abs_shap": 0.111842
+    },
+    {
+      "rank": 4,
+      "feature": "merchant_method_fail_rate_24h",
+      "mean_abs_shap": 0.101015
+    },
+    {
+      "rank": 5,
+      "feature": "is_recurring",
+      "mean_abs_shap": 0.100128
+    },
+    {
+      "rank": 6,
+      "feature": "amount_inr",
+      "mean_abs_shap": 0.093949
+    },
+    {
+      "rank": 7,
+      "feature": "expected_past_failures_30d",
+      "mean_abs_shap": 0.089557
+    },
+    {
+      "rank": 8,
+      "feature": "customer_tenure_days",
+      "mean_abs_shap": 0.089354
+    },
+    {
+      "rank": 9,
+      "feature": "days_until_month_end",
+      "mean_abs_shap": 0.082204
+    },
+    {
+      "rank": 10,
+      "feature": "hour_cos",
+      "mean_abs_shap": 0.073177
+    }
+  ],
+  "dependence_plots": [
+    "dependence_1_customer_past_fail_rate_30d.png",
+    "dependence_2_issuer_fail_rate_1h.png",
+    "dependence_3_issuer_bank_SBI.png",
+    "dependence_4_merchant_method_fail_rate_24h.png",
+    "dependence_5_is_recurring.png"
+  ],
+  "force_plots": [
+    "force_high_risk.html",
+    "force_low_risk.html",
+    "force_true_positive_failed.html",
+    "force_true_negative_captured.html"
+  ],
+  "individual_cases": {
+    "high_risk": {
+      "payment_id": "pay_063225",
+      "actual": 1,
+      "predicted_prob": 0.87244,
+      "base_value_log_odds": -2.077954,
+      "shap_sum_log_odds": 4.000659,
+      "top_positive": [
+        {
+          "feature": "attempt_number",
+          "value": 3.0,
+          "shap_value": 0.9252965450286865
+        },
+        {
+          "feature": "customer_past_fail_rate_30d",
+          "value": 0.6000000238418579,
+          "shap_value": 0.7330382466316223
+        },
+        {
+          "feature": "is_international",
+          "value": 1.0,
+          "shap_value": 0.5828230977058411
+        },
+        {
+          "feature": "amount_inr",
+          "value": 22777.03,
+          "shap_value": 0.48908790946006775
+        },
+        {
+          "feature": "expected_past_failures_30d",
+          "value": 3.0000001192092896,
+          "shap_value": 0.3631206154823303
+        }
+      ],
+      "top_negative": [
+        {
+          "feature": "day_of_month",
+          "value": 1.0,
+          "shap_value": -0.08202201873064041
+        },
+        {
+          "feature": "customer_tenure_days",
+          "value": 419.0,
+          "shap_value": -0.08090539276599884
+        },
+        {
+          "feature": "days_until_month_end",
+          "value": 30.0,
+          "shap_value": -0.06630666553974152
+        },
+        {
+          "feature": "customer_past_attempts_30d",
+          "value": 5.0,
+          "shap_value": -0.0640420913696289
+        },
+        {
+          "feature": "issuer_bank_SBI",
+          "value": 0.0,
+          "shap_value": -0.06351375579833984
+        }
+      ],
+      "human_explanation": "Predicted failure probability is **87.2%** (actual=`1`). Main upward risk drivers: `attempt_number` (value=3) increases failure log-odds by +0.925, `customer_past_fail_rate_30d` (value=0.6) increases failure log-odds by +0.733, `is_international` (value=1) increases failure log-odds by +0.583. Main protective drivers: `day_of_month` (value=1) reduces failure log-odds by -0.082, `customer_tenure_days` (value=419) reduces failure log-odds by -0.081, `days_until_month_end` (value=30) reduces failure log-odds by -0.066."
+    },
+    "low_risk": {
+      "payment_id": "pay_072720",
+      "actual": 0,
+      "predicted_prob": 0.01661,
+      "base_value_log_odds": -2.077954,
+      "shap_sum_log_odds": -2.003051,
+      "top_positive": [
+        {
+          "feature": "issuer_bank_ICICI",
+          "value": 0.0,
+          "shap_value": 0.010764829814434052
+        },
+        {
+          "feature": "card_type_credit",
+          "value": 0.0,
+          "shap_value": 0.009544252417981625
+        },
+        {
+          "feature": "card_network_mastercard",
+          "value": 0.0,
+          "shap_value": 0.004613738507032394
+        },
+        {
+          "feature": "issuer_bank_KOTAK",
+          "value": 0.0,
+          "shap_value": 0.002541463589295745
+        },
+        {
+          "feature": "card_network_missing",
+          "value": 1.0,
+          "shap_value": 0.001750835101120174
+        }
+      ],
+      "top_negative": [
+        {
+          "feature": "payment_method_wallet",
+          "value": 1.0,
+          "shap_value": -0.2761216163635254
+        },
+        {
+          "feature": "merchant_method_fail_rate_24h",
+          "value": 0.0,
+          "shap_value": -0.20311199128627777
+        },
+        {
+          "feature": "customer_past_fail_rate_30d",
+          "value": 0.0,
+          "shap_value": -0.18599563837051392
+        },
+        {
+          "feature": "customer_tenure_days",
+          "value": 675.0,
+          "shap_value": -0.15156975388526917
+        },
+        {
+          "feature": "issuer_fail_rate_1h",
+          "value": 0.0,
+          "shap_value": -0.14205628633499146
+        }
+      ],
+      "human_explanation": "Predicted failure probability is **1.7%** (actual=`0`). Main upward risk drivers: `issuer_bank_ICICI` (value=0) increases failure log-odds by +0.011, `card_type_credit` (value=0) increases failure log-odds by +0.010, `card_network_mastercard` (value=0) increases failure log-odds by +0.005. Main protective drivers: `payment_method_wallet` (value=1) reduces failure log-odds by -0.276, `merchant_method_fail_rate_24h` (value=0) reduces failure log-odds by -0.203, `customer_past_fail_rate_30d` (value=0) reduces failure log-odds by -0.186."
+    },
+    "true_positive_failed": {
+      "payment_id": "pay_075935",
+      "actual": 1,
+      "predicted_prob": 0.424318,
+      "base_value_log_odds": -2.077954,
+      "shap_sum_log_odds": 1.77288,
+      "top_positive": [
+        {
+          "feature": "is_recurring",
+          "value": 1.0,
+          "shap_value": 0.5147731304168701
+        },
+        {
+          "feature": "amount_inr",
+          "value": 15863.27,
+          "shap_value": 0.45284125208854675
+        },
+        {
+          "feature": "customer_past_fail_rate_30d",
+          "value": 0.33329999446868896,
+          "shap_value": 0.31948429346084595
+        },
+        {
+          "feature": "amount_to_method_median",
+          "value": 13.608013862558225,
+          "shap_value": 0.2718139588832855
+        },
+        {
+          "feature": "issuer_bank_OTHER",
+          "value": 1.0,
+          "shap_value": 0.219259113073349
+        }
+      ],
+      "top_negative": [
+        {
+          "feature": "customer_tenure_days",
+          "value": 899.0,
+          "shap_value": -0.16608785092830658
+        },
+        {
+          "feature": "issuer_fail_rate_1h",
+          "value": 0.0,
+          "shap_value": -0.1385447382926941
+        },
+        {
+          "feature": "hour_cos",
+          "value": -0.7071067811865479,
+          "shap_value": -0.054499827325344086
+        },
+        {
+          "feature": "attempt_number",
+          "value": 1.0,
+          "shap_value": -0.051351483911275864
+        },
+        {
+          "feature": "card_network_visa",
+          "value": 1.0,
+          "shap_value": -0.048495396971702576
+        }
+      ],
+      "human_explanation": "Predicted failure probability is **42.4%** (actual=`1`). Main upward risk drivers: `is_recurring` (value=1) increases failure log-odds by +0.515, `amount_inr` (value=1.59e+04) increases failure log-odds by +0.453, `customer_past_fail_rate_30d` (value=0.333) increases failure log-odds by +0.319. Main protective drivers: `customer_tenure_days` (value=899) reduces failure log-odds by -0.166, `issuer_fail_rate_1h` (value=0) reduces failure log-odds by -0.139, `hour_cos` (value=-0.707) reduces failure log-odds by -0.054."
+    },
+    "true_negative_captured": {
+      "payment_id": "pay_069006",
+      "actual": 0,
+      "predicted_prob": 0.041037,
+      "base_value_log_odds": -2.077954,
+      "shap_sum_log_odds": -1.073423,
+      "top_positive": [
+        {
+          "feature": "payment_method_netbanking",
+          "value": 1.0,
+          "shap_value": 0.24907520413398743
+        },
+        {
+          "feature": "device_type_missing",
+          "value": 1.0,
+          "shap_value": 0.10474657267332077
+        },
+        {
+          "feature": "issuer_bank_HDFC",
+          "value": 0.0,
+          "shap_value": 0.02169506810605526
+        },
+        {
+          "feature": "payment_method_wallet",
+          "value": 0.0,
+          "shap_value": 0.01770888641476631
+        },
+        {
+          "feature": "issuer_bank_ICICI",
+          "value": 0.0,
+          "shap_value": 0.013664389960467815
+        }
+      ],
+      "top_negative": [
+        {
+          "feature": "customer_past_fail_rate_30d",
+          "value": 0.0,
+          "shap_value": -0.18967102468013763
+        },
+        {
+          "feature": "issuer_fail_rate_1h",
+          "value": 0.0,
+          "shap_value": -0.14908190071582794
+        },
+        {
+          "feature": "merchant_method_fail_rate_24h",
+          "value": 0.06669999659061432,
+          "shap_value": -0.12238296121358871
+        },
+        {
+          "feature": "amount_inr",
+          "value": 1633.8,
+          "shap_value": -0.08985897153615952
+        },
+        {
+          "feature": "issuer_bank_SBI",
+          "value": 0.0,
+          "shap_value": -0.08668767660856247
+        }
+      ],
+      "human_explanation": "Predicted failure probability is **4.1%** (actual=`0`). Main upward risk drivers: `payment_method_netbanking` (value=1) increases failure log-odds by +0.249, `device_type_missing` (value=1) increases failure log-odds by +0.105, `issuer_bank_HDFC` (value=0) increases failure log-odds by +0.022. Main protective drivers: `customer_past_fail_rate_30d` (value=0) reduces failure log-odds by -0.190, `issuer_fail_rate_1h` (value=0) reduces failure log-odds by -0.149, `merchant_method_fail_rate_24h` (value=0.0667) reduces failure log-odds by -0.122."
+    }
+  }
+}

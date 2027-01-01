@@ -1,0 +1,313 @@
+{
+  "model_name": "logistic_regression",
+  "model_version": "lr-v0.3.0",
+  "target": "payment_failed",
+  "feature_count": 18,
+  "uses_t0_feature_engineer": true,
+  "data_note": "Trained and evaluated on synthetic data only.",
+  "selected_threshold": 0.652628,
+  "best_params": {
+    "alpha": 30.0,
+    "class_weight": "balanced"
+  },
+  "same_dataset_previous": {
+    "model_name": "logistic_regression (lr-v0.2.0, raw 18 T0)",
+    "val_pr_auc": 0.2868,
+    "val_roc_auc": 0.7408,
+    "test_pr_auc": 0.3389,
+    "test_roc_auc": 0.7414,
+    "test_brier_score": 0.2092,
+    "test_precision": 0.3102,
+    "test_recall": 0.4506,
+    "test_f1": 0.3675
+  },
+  "non_identical_v01_reference": {
+    "model_name": "logistic_regression (lr-v0.1.0, older dataset)",
+    "test_pr_auc": 0.2503,
+    "test_roc_auc": 0.6437,
+    "test_brier_score": 0.241,
+    "test_precision": 0.213,
+    "test_recall": 0.4985,
+    "test_f1": 0.2985,
+    "test_failure_rate": 0.1327
+  },
+  "validation_comparison": {
+    "logistic_regression": {
+      "params": {
+        "alpha": 30.0,
+        "class_weight": "balanced"
+      },
+      "metrics": {
+        "pr_auc": 0.29580927181461764,
+        "roc_auc": 0.7471292389646336,
+        "brier_score": 0.17992781969985072,
+        "precision": 0.3095890410958904,
+        "recall": 0.3450381679389313,
+        "f1": 0.3263537906137184,
+        "threshold": 0.6526280404464041
+      },
+      "threshold_analysis": {
+        "default_0.50": {
+          "pr_auc": 0.29580927181461764,
+          "roc_auc": 0.7471292389646336,
+          "brier_score": 0.17992781969985072,
+          "precision": 0.20405982905982906,
+          "recall": 0.583206106870229,
+          "f1": 0.30233478432924416,
+          "threshold": 0.5
+        },
+        "best_f1": {
+          "pr_auc": 0.29580927181461764,
+          "roc_auc": 0.7471292389646336,
+          "brier_score": 0.17992781969985072,
+          "precision": 0.3095890410958904,
+          "recall": 0.3450381679389313,
+          "f1": 0.3263537906137184,
+          "threshold": 0.6526280404464041
+        },
+        "high_recall_65": {
+          "pr_auc": 0.29580927181461764,
+          "roc_auc": 0.7471292389646336,
+          "brier_score": 0.17992781969985072,
+          "precision": 0.18659658344283836,
+          "recall": 0.650381679389313,
+          "f1": 0.2899931926480599,
+          "threshold": 0.4607676764616147
+        }
+      }
+    },
+    "random_forest": {
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 12,
+        "min_samples_leaf": 8,
+        "class_weight": "balanced_subsample"
+      },
+      "metrics": {
+        "pr_auc": 0.27730044952419836,
+        "roc_auc": 0.7412686279857812,
+        "brier_score": 0.15584068308154217,
+        "precision": 0.24743083003952568,
+        "recall": 0.4778625954198473,
+        "f1": 0.3260416666666667,
+        "threshold": 0.4902903812292369
+      },
+      "threshold_analysis": {
+        "default_0.50": {
+          "pr_auc": 0.27730044952419836,
+          "roc_auc": 0.7412686279857812,
+          "brier_score": 0.15584068308154217,
+          "precision": 0.2512908777969019,
+          "recall": 0.44580152671755724,
+          "f1": 0.3214089157952669,
+          "threshold": 0.5
+        },
+        "best_f1": {
+          "pr_auc": 0.27730044952419836,
+          "roc_auc": 0.7412686279857812,
+          "brier_score": 0.15584068308154217,
+          "precision": 0.24743083003952568,
+          "recall": 0.4778625954198473,
+          "f1": 0.3260416666666667,
+          "threshold": 0.4902903812292369
+        },
+        "high_recall_65": {
+          "pr_auc": 0.27730044952419836,
+          "roc_auc": 0.7412686279857812,
+          "brier_score": 0.15584068308154217,
+          "precision": 0.17310036570499795,
+          "recall": 0.650381679389313,
+          "f1": 0.2734274711168164,
+          "threshold": 0.3989791879757203
+        }
+      }
+    },
+    "hist_gradient_boosting": {
+      "params": {
+        "max_iter": 350,
+        "max_depth": 4,
+        "learning_rate": 0.04,
+        "min_samples_leaf": 40,
+        "l2_regularization": 2.0
+      },
+      "metrics": {
+        "pr_auc": 0.2829704647688884,
+        "roc_auc": 0.7483398826620692,
+        "brier_score": 0.07215645580793213,
+        "precision": 0.2613019891500904,
+        "recall": 0.44122137404580153,
+        "f1": 0.3282226007950028,
+        "threshold": 0.15394578796613556
+      },
+      "threshold_analysis": {
+        "default_0.50": {
+          "pr_auc": 0.2829704647688884,
+          "roc_auc": 0.7483398826620692,
+          "brier_score": 0.07215645580793213,
+          "precision": 0.6619718309859155,
+          "recall": 0.0717557251908397,
+          "f1": 0.12947658402203857,
+          "threshold": 0.5
+        },
+        "best_f1": {
+          "pr_auc": 0.2829704647688884,
+          "roc_auc": 0.7483398826620692,
+          "brier_score": 0.07215645580793213,
+          "precision": 0.2613019891500904,
+          "recall": 0.44122137404580153,
+          "f1": 0.3282226007950028,
+          "threshold": 0.15394578796613556
+        },
+        "high_recall_65": {
+          "pr_auc": 0.2829704647688884,
+          "roc_auc": 0.7483398826620692,
+          "brier_score": 0.07215645580793213,
+          "precision": 0.18385843763487267,
+          "recall": 0.650381679389313,
+          "f1": 0.28667563930013457,
+          "threshold": 0.10041407286108472
+        }
+      }
+    },
+    "xgboost": {
+      "params": {
+        "max_depth": 3,
+        "learning_rate": 0.04,
+        "n_estimators": 350,
+        "min_child_weight": 10,
+        "reg_lambda": 3.0,
+        "scale_pos_weight": 1.0
+      },
+      "metrics": {
+        "pr_auc": 0.2868316128356281,
+        "roc_auc": 0.7502330707989733,
+        "brier_score": 0.07195942848920822,
+        "precision": 0.2991014120667522,
+        "recall": 0.35572519083969467,
+        "f1": 0.32496513249651326,
+        "threshold": 0.1923275589942932
+      },
+      "threshold_analysis": {
+        "default_0.50": {
+          "pr_auc": 0.2868316128356281,
+          "roc_auc": 0.7502330707989733,
+          "brier_score": 0.07195942848920822,
+          "precision": 0.6282051282051282,
+          "recall": 0.07480916030534351,
+          "f1": 0.13369713506139155,
+          "threshold": 0.5
+        },
+        "best_f1": {
+          "pr_auc": 0.2868316128356281,
+          "roc_auc": 0.7502330707989733,
+          "brier_score": 0.07195942848920822,
+          "precision": 0.2991014120667522,
+          "recall": 0.35572519083969467,
+          "f1": 0.32496513249651326,
+          "threshold": 0.1923275589942932
+        },
+        "high_recall_65": {
+          "pr_auc": 0.2868316128356281,
+          "roc_auc": 0.7502330707989733,
+          "brier_score": 0.07195942848920822,
+          "precision": 0.1880794701986755,
+          "recall": 0.650381679389313,
+          "f1": 0.29178082191780824,
+          "threshold": 0.10226131975650787
+        }
+      }
+    }
+  },
+  "test_failure_rate": 0.12382091138567823,
+  "test_metrics": {
+    "pr_auc": 0.3542607529764214,
+    "roc_auc": 0.7517221070716209,
+    "brier_score": 0.2054263369855036,
+    "precision": 0.34933333333333333,
+    "recall": 0.4216738197424893,
+    "f1": 0.38210986874088476,
+    "threshold": 0.6526280404464041
+  },
+  "test_high_recall_metrics": {
+    "pr_auc": 0.3542607529764214,
+    "roc_auc": 0.7517221070716209,
+    "brier_score": 0.2054263369855036,
+    "precision": 0.22833052276559865,
+    "recall": 0.7263948497854077,
+    "f1": 0.3474467539132666,
+    "threshold": 0.4607676764616147
+  },
+  "test_confusion_matrix": [
+    [
+      5863,
+      732
+    ],
+    [
+      539,
+      393
+    ]
+  ],
+  "test_classification_report": "              precision    recall  f1-score   support\n\n    captured     0.9158    0.8890    0.9022      6595\n      failed     0.3493    0.4217    0.3821       932\n\n    accuracy                         0.8311      7527\n   macro avg     0.6326    0.6553    0.6422      7527\nweighted avg     0.8457    0.8311    0.8378      7527\n",
+  "top_features": [
+    {
+      "feature": "flag__is_international",
+      "importance": 0.908763
+    },
+    {
+      "feature": "flag__is_high_value_wallet",
+      "importance": 0.702033
+    },
+    {
+      "feature": "flag__is_high_value_upi",
+      "importance": 0.59508
+    },
+    {
+      "feature": "cat__card_type_prepaid",
+      "importance": 0.418659
+    },
+    {
+      "feature": "flag__is_new_customer",
+      "importance": 0.355937
+    },
+    {
+      "feature": "flag__card_mobile_flag",
+      "importance": 0.346377
+    },
+    {
+      "feature": "flag__intl_high_amt_flag",
+      "importance": 0.343141
+    },
+    {
+      "feature": "flag__netbanking_weekend_flag",
+      "importance": 0.336726
+    },
+    {
+      "feature": "cat__payment_method_wallet",
+      "importance": 0.319247
+    },
+    {
+      "feature": "cat__issuer_bank_OTHER",
+      "importance": 0.303012
+    },
+    {
+      "feature": "cat__card_type_credit",
+      "importance": 0.30296
+    },
+    {
+      "feature": "num__expected_past_failures_30d",
+      "importance": 0.301772
+    },
+    {
+      "feature": "flag__is_recurring",
+      "importance": 0.28752
+    },
+    {
+      "feature": "flag__recurring_risk_flag",
+      "importance": 0.28752
+    },
+    {
+      "feature": "cat__issuer_bank_HDFC",
+      "importance": 0.283297
+    }
+  ]
+}

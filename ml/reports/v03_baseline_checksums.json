@@ -1,0 +1,26 @@
+{
+  "ml/data/payments_full.parquet": {
+    "size_bytes": 2209701,
+    "sha256": "4097f6ec305d63e5b06a6b32ad33e35a22d8664496f5bc5bdfd0f5a9d76aa012"
+  },
+  "ml/data/train.parquet": {
+    "size_bytes": 1566355,
+    "sha256": "452f082ba9da4ee1af6d8b92cb6cd0b6ae492db1835f0ee3ad432a4ab68ae908"
+  },
+  "ml/data/val.parquet": {
+    "size_bytes": 366300,
+    "sha256": "6053bc1f20b601fe2d97f6008cc7827cdf934331ebc3dc0532771504fbac3f4f"
+  },
+  "ml/data/test.parquet": {
+    "size_bytes": 378678,
+    "sha256": "2c192abd07063b8a3e3702f1066272d51cb2a17f5bff0a48f230b9adefe1df30"
+  },
+  "ml/models/failure_prediction_pipeline.joblib": {
+    "size_bytes": 9403,
+    "sha256": "acb365a613f084b54c35a11be3485e90227ed3a7150ac3162a4f0759a9c85a0d"
+  },
+  "ml/models/failure_prediction_metadata.json": {
+    "size_bytes": 9645,
+    "sha256": "ca3875c52b56708b611707e8c6024235559afe349f465b7602462237c9a070ac"
+  }
+}
